@@ -1,11 +1,11 @@
-From : debian:bullseye
+From  debian:bullseye
 
-Run : apt-get update && apt-get install -y curl php php-fpm php-mysql mariadb-client
+Run  apt-get update && apt-get install -y curl php php-fpm php-mysql mariadb-client
 
-COPY : ./tooll /tools
+COPY  ./tools/setup.sh /tools // or /tmp , test it.
 
-WORKDIR : /tools
+WORKDIR  /tools
 
-Run : chmod +x setup.sh
+Run  chmod +x setup.sh
 
-CMD : ./setup.sh
+CMD  ./setup.sh
