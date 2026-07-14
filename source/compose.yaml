@@ -1,0 +1,8 @@
+service:
+    wordpress:
+      image: wordpress
+      container_name: cnt_worpress
+      environment: .env
+      depend_on:
+        - mariadb
+      

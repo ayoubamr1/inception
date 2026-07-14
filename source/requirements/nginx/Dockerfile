@@ -5,8 +5,8 @@ RUN apt-get update && apt-get install -y nginx openssl
 COPY /tools/config.conf /etc/nginx/conf.d/
 
 RUN openssl req -x509 -nodes \
-	-keyout /etc/ssl/private/nazouz.42.fr.key \
-	-out /etc/ssl/certs/nazouz.42.fr.crt \
+	-keyout /etc/ssl/private/ayameur.42.fr.key \
+	-out /etc/ssl/certs/ayameur.42.fr.crt \
 	-subj "/C=MA/ST=BM/L=KH/O=42/OU=student/CN=ayameur.42.fr"
 
 CMD ["nginx", "-g", "daemon off;"]
