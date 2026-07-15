@@ -1,8 +1,8 @@
-From  debian:bullseye
+FROM  debian:bullseye
 
 Run  apt-get update && apt-get install -y curl php php-fpm php-mysql mariadb-client
 
-COPY  ./tools/setup.sh /tools 
+COPY  ./tools/setup.sh /tools/setup.sh
 #  or /tmp , test it.
 
 WORKDIR  /tools
