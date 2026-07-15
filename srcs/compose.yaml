@@ -1,49 +1,113 @@
+# services:
+#     wordpress:
+#       container_name: wordpress_container
+#       build: ./requirements/wordpress/.
+#       image: wordpress
+#       environment: .env
+#       port :
+#         -"9000:9000"
+#       depend_on:
+#         - mariadb
+#       volume :
+#         -wordpress/var/www/html
+#       network:
+#         -inception
+#       restart:
+#         always
+      
+#       nginx:
+#         container_name: nginx_container
+#         build: ./requirements/nginx/.
+#         image: nginx
+#         environment: .env
+#         port :
+#           -"443:443"
+#         depend_on:
+#           - wordpress
+#         volume :
+#           -wordpress/var/www/html
+#         network:
+#           -inception
+#         restart:
+#           always
+      
+      
+#       mariadb:
+#         container_name: mariadb_container
+#         build: ./requirements/mariadb
+#         image: mariadb
+#         environment: .env
+#         port:
+#           -3306:3306
+#         volume:
+#           -mariadb:/var/lib/mysql
+#         network:
+#           -inception
+#         restart:
+#           always
+      
 services:
-    wordpress:
-      container_name: wordpress_container
-      build: ./requirements/wordpress/.
-      image: wordpress
-      environment: .env
-      port :
-        -"9000:9000"
-      depend_on:
-        - mariadb
-      volume :
-        -wordpress/var/www/html
-      network:
-        -inception
-      restart:
-        always
-      
-      nginx:
-        container_name: nginx_container
-        build: ./requirements/nginx/.
-        image: nginx
-        environment: .env
-        port :
-          -"443:443"
-        depend_on:
-          - wordpress
-        volume :
-          -wordpress/var/www/html
-        network:
-          -inception
-        restart:
-          always
-      
-      
-      mariadb:
-        container_name: mariadb_container
-        build: ./requirements/mariadb
-        image: mariadb
-        environment: .env
-        port:
-          -3306:3306
-        volume:
-          -mariadb:/var/lib/mysql
-        network:
-          -inception
-        restart:
-          always
-      
-      
+  wordpress:
+    container_name: wordpress_container
+    build: ./requirements/wordpress
+    image: wordpress
+    env_file:
+      - .env
+    ports:
+      - "9000:9000"
+    depends_on:
+      - mariadb
+    volumes:
+      - wordpress:/var/www/html
+    networks:
+      - inception
+    restart: always
+
+  nginx:
+    container_name: nginx_container
+    build: ./requirements/nginx
+    image: nginx
+    env_file:
+      - .env
+    ports:
+      - "443:443"
+    depends_on:
+      - wordpress
+    volumes:
+      - wordpress:/var/www/html
+    networks:
+      - inception
+    restart: always
+
+  mariadb:
+    container_name: mariadb_container
+    build: ./requirements/mariadb
+    image: mariadb
+    env_file:
+      - .env
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb:/var/lib/mysql
+    networks:
+      - inception
+    restart: always
+
+volumes:
+  wordpress:
+      name: wordpress
+      driver: local
+      driver_opts:
+      o: bind
+      type: none
+      device: /home/ayameur/data/wordpress
+  mariadb:
+      name: mariadb
+      driver: local
+      driver_opts:
+      o: bind
+      type: none
+      device: /home/ayameur/data/mariadb
+
+networks:
+  inception:
