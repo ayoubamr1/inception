@@ -1,50 +1,3 @@
-# services:
-#     wordpress:
-#       container_name: wordpress_container
-#       build: ./requirements/wordpress/.
-#       image: wordpress
-#       environment: .env
-#       port :
-#         -"9000:9000"
-#       depend_on:
-#         - mariadb
-#       volume :
-#         -wordpress/var/www/html
-#       network:
-#         -inception
-#       restart:
-#         always
-      
-#       nginx:
-#         container_name: nginx_container
-#         build: ./requirements/nginx/.
-#         image: nginx
-#         environment: .env
-#         port :
-#           -"443:443"
-#         depend_on:
-#           - wordpress
-#         volume :
-#           -wordpress/var/www/html
-#         network:
-#           -inception
-#         restart:
-#           always
-      
-      
-#       mariadb:
-#         container_name: mariadb_container
-#         build: ./requirements/mariadb
-#         image: mariadb
-#         environment: .env
-#         port:
-#           -3306:3306
-#         volume:
-#           -mariadb:/var/lib/mysql
-#         network:
-#           -inception
-#         restart:
-#           always
       
 services:
   wordpress:
@@ -70,7 +23,7 @@ services:
     env_file:
       - .env
     ports:
-      - "8443:443"
+      - "443:443"
     depends_on:
       - wordpress
     volumes:
