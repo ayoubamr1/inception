@@ -51,7 +51,7 @@
 
 #!/bin/bash
 
-mv ./50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
+cp ./50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
 
 service mariadb start
 
@@ -67,7 +67,7 @@ mariadb -e "FLUSH PRIVILEGES;"
 
 mysqladmin -u root -p$ROOT_PASS shutdown
 
-mysqld_safe
+exec mysqld_safe --user=mysql
 
 
 
