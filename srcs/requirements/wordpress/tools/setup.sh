@@ -14,9 +14,9 @@ mv wp-cli.phar /usr/local/bin/wp
 # if [! -f wp-cli.phar]; then
 wp core download --allow-root
 
-wp config create --dbname=$DATABASE_NAME \
-                 --dbuser=$DB_USER\
-                 --dbpass=$DB_PASSWORD \
+wp config create --dbname=$DB_NAME \
+                 --dbuser=$USR_NAME\
+                 --dbpass=$USR_PASS \
                  --dbhost=$DB_HOST \
                  --allow-root
 
@@ -33,4 +33,5 @@ wp user create $WP_USER $WP_EMAIL \
                --allow-root
 # fi
 
-exec /usr/sbin/php-fpm7.4 -F /// serche for it
+exec /usr/sbin/php-fpm7.4 -F
+#  serche for it
