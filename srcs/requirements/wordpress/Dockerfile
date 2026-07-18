@@ -1,6 +1,6 @@
 FROM  debian:bullseye
 
-Run  apt-get update && apt-get install -y curl php php-fpm php-mysql mariadb-client
+Run  apt-get update && apt-get install -y curl php php-fpm php-mysql mariadb-server
 
 COPY  ./tools/setup.sh /tools/setup.sh
 #  or /tmp , test it.

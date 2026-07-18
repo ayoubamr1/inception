@@ -50,8 +50,16 @@
 
 
 #!/bin/bash
+
+: "${DB_NAME:?DB_NAME is required}"
+: "${USR_NAME:?USR_NAME is required}"
+: "${USR_PASS:?USR_PASS is required}"
+: "${ROOT_PASS:?ROOT_PASS is required}"
+
+
+cp ./50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
+
 if [ ! -d "/var/lib/mysql/$DB_NAME" ]; then
-    cp ./50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
 
     service mariadb start
 
@@ -62,6 +70,8 @@ if [ ! -d "/var/lib/mysql/$DB_NAME" ]; then
     mariadb -e "CREATE USER IF NOT EXISTS \`$USR_NAME\`@'%' IDENTIFIED BY '$USR_PASS';"
 
     mariadb -e "GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO \`$USR_NAME\`@'%';"
+
+     mariadb -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '$ROOT_PASS';"
 
     mariadb -e "FLUSH PRIVILEGES;"
 
