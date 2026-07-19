@@ -11,7 +11,7 @@ curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.pha
 chmod +x wp-cli.phar
 mv wp-cli.phar /usr/local/bin/wp
 
-if [ ! -f wp-cli.phar]; then
+if [ ! -f wp-config.php ]; then
 wp core download --allow-root
 
 wp config create --dbname=$DB_NAME \
@@ -32,6 +32,6 @@ wp user create $WP_USER $WP_EMAIL \
                --user_pass=$WP_PASSWORD \
                --allow-root
 fi
-
+mkdir -p /run/php
 exec /usr/sbin/php-fpm7.4 -F
 #  serche for it
