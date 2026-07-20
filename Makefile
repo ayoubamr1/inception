@@ -3,7 +3,7 @@ all: build
 build:
 	mkdir -p /home/ayameur/data/mariadb
 	mkdir -p /home/ayameur/data/wordpress
-	docker compose -f ./srcs/compose.yaml up -d --build
+	docker compose -f ./srcs/compose.yaml up -d --build 
 
 start:
 	docker compose -f ./srcs/compose.yaml up -d
