@@ -8,10 +8,7 @@ RUN apt-get update && apt-get install -y \
     php-mysql \
     mariadb-client
 
-# curl php php-fpm php-mysql mariadb-client
-
 COPY  ./tools/setup.sh /tools/setup.sh
-#  or /tmp , test it.
 
 WORKDIR  /tools
 

@@ -1,54 +1,3 @@
-# #!/bin/bash
-# set -e  # Exit immediately if any command fails
-
-# # -----------------------------------------------------------------
-# # 1. Start MariaDB in the background so we can configure it
-# # -----------------------------------------------------------------
-# echo "Starting MariaDB..."
-# service mariadb start
-
-# # Instead of blindly sleeping, wait until MariaDB actually responds.
-# # This avoids race conditions where the DB isn't ready yet.
-# # echo "Waiting for MariaDB to be ready..."
-# # until mysqladmin ping --silent; do
-# #     sleep 1
-# # done
-# # echo "MariaDB is up."
-# sleep 5
-
-# echo "Creating database '${DATABASE_NAME}' (if it doesn't exist)..."
-# mysql -e "CREATE DATABASE IF NOT EXISTS \`${DATABASE_NAME}\`;"
-
-# echo "Creating application user '${WP_ADMIN_USER}' (if it doesn't exist)..."
-# mysql -e "CREATE USER IF NOT EXISTS \`${DB_USER}\`@'%' IDENTIFIED BY '${DB_PASSWORD}';"
-
-# echo "Granting privileges on '${DATABASE_NAME}' to '${DB_USER}'..."
-# mysql -e "GRANT ALL PRIVILEGES ON \`${DATABASE_NAME}\`.* TO \`${DB_USER}\`@'%';"
-
-# echo "Securing root account..."
-# mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASSWORD}';"
-
-# echo "Applying privilege changes..."
-# mysql -u root -p"${DB_ROOT_PASSWORD}" -e "FLUSH PRIVILEGES;"
-
-# # -----------------------------------------------------------------
-# # 3. Shut down the temporary background instance
-# #    (it was only running so we could configure it above)
-# # -----------------------------------------------------------------
-# echo "Shutting down temporary MariaDB instance..."
-# mysqladmin -u root -p"${DB_ROOT_PASSWORD}" shutdown
-
-# # -----------------------------------------------------------------
-# # 4. Hand off to the real container process (e.g. mysqld_safe)
-# #    'exec' replaces this script with that process as PID 1,
-# #    so Docker can properly manage/signal the container.
-# # -----------------------------------------------------------------
-# echo "Starting MariaDB as main process..."
-# exec "$@"
-
-
-
-
 #!/bin/bash
 
 : "${DB_NAME:?DB_NAME is required}"
@@ -80,18 +29,6 @@ cp ./50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
     #     echo "Waiting for MariaDB..."
     #     sleep 1
     # done
-    # mariadb -e "CREATE DATABASE IF NOT EXISTS \`$DB_NAME\`;"
-
-    # mariadb -e "CREATE USER IF NOT EXISTS '$USR_NAME'@'%' IDENTIFIED BY '$USR_PASS';"
-
-    # mariadb -e "GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO '$USR_NAME'@'%';"
-
-    # mariadb -e "FLUSH PRIVILEGES;"
-
-    # mariadb -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '$ROOT_PASS';"
-
-    # mysqladmin -u root -p"$ROOT_PASS" shutdown
-
 
 # fi
 exec mysqld_safe --user=mysql
