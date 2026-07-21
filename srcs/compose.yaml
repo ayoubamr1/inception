@@ -23,7 +23,7 @@ services:
     env_file:
       - .env
     ports:
-      - "8443:443"
+      - "443:443"
     depends_on:
       - wordpress
     volumes:
@@ -53,14 +53,14 @@ volumes:
       driver_opts:
         o: bind
         type: none
-        device: /home/ayameur/data/wordpress
+        device: /home/sigfault0x00/data/wordpress
   mariadb:
       name: mariadb
       driver: local
       driver_opts:
         o: bind
         type: none
-        device: /home/ayameur/data/mariadb
+        device: /home/sigfault0x00/data/mariadb
 
 networks:
   inception:

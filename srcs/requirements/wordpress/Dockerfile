@@ -1,6 +1,6 @@
 FROM  debian:bullseye
 
-Run apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y \
     curl \
     php \
     php-cli \
@@ -15,6 +15,6 @@ COPY  ./tools/setup.sh /tools/setup.sh
 
 WORKDIR  /tools
 
-Run  chmod +x setup.sh
+RUN  chmod +x setup.sh
 
 CMD  ./setup.sh

@@ -10,10 +10,10 @@ curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.pha
 chmod +x wp-cli.phar
 mv wp-cli.phar /usr/local/bin/wp
 
-    until mariadb-admin ping --silent; do
-        echo "Waiting for MariaDB..."
-        sleep 1
-    done
+# until mariadb-admin ping --silent; do
+#     echo "Waiting for MariaDB..."
+#     sleep 1
+# done
 
 if [ ! -f wp-config.php ]; then
 wp core download --allow-root

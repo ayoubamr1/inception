@@ -59,7 +59,7 @@
 
 cp ./50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
 
-if [ ! -d "/var/lib/mysql/$DB_NAME" ]; then
+# if [ ! -d "/var/lib/mysql/$DB_NAME" ]; then
 
     service mariadb start
 
@@ -93,7 +93,7 @@ if [ ! -d "/var/lib/mysql/$DB_NAME" ]; then
     # mysqladmin -u root -p"$ROOT_PASS" shutdown
 
 
-fi
+# fi
 exec mysqld_safe --user=mysql
 
 
