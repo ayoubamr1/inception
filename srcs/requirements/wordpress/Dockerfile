@@ -14,4 +14,4 @@ WORKDIR  /tools
 
 RUN  chmod +x setup.sh
 
-CMD  ./setup.sh
+CMD  ["./setup.sh"]

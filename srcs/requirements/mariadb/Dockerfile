@@ -8,4 +8,4 @@ WORKDIR /tools
 
 RUN chmod +x script.sh
 
-CMD ./script.sh
+CMD ["./script.sh"]
