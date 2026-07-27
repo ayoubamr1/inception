@@ -53,14 +53,14 @@ volumes:
       driver_opts:
         o: bind
         type: none
-        device: /home/sigfault0x00/data/wordpress
+        device: /home/ayameur/data/wordpress
   mariadb:
       name: mariadb
       driver: local
       driver_opts:
         o: bind
         type: none
-        device: /home/sigfault0x00/data/mariadb
+        device: /home/ayameur/data/mariadb
 
 networks:
   inception:
