@@ -9,11 +9,6 @@ cd /var/www/html
 curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
 chmod +x wp-cli.phar
 mv wp-cli.phar /usr/local/bin/wp
-# sleep 10
-# until mariadb-admin ping --silent; do
-#     echo "Waiting for MariaDB..."
-#     sleep 1
-# done
 
 
 until mariadb-admin ping \
