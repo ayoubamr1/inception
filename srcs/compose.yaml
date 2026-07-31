@@ -30,7 +30,7 @@ services:
       - wordpress:/var/www/html
     networks:
       - inception
-    restart: always
+    restart: always // shoud updatee this .
 
   mariadb:
     container_name: mariadb_container

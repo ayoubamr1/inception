@@ -15,5 +15,5 @@ clean: stop
 	docker system prune -af
 
 dbclean:
-	rm -rf /home/ayameur/data/wordpress/*
-	rm -rf /home/ayameur/data/mariadb/*
+	sudo rm -rf /home/ayameur/data/wordpress/*
+	sudo rm -rf /home/ayameur/data/mariadb/*
