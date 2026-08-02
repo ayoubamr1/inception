@@ -1,7 +1,6 @@
 #!/bin/sh
 
 mkdir -p /var/www/html
-#sed -i "s/listen = \/run\/php\/php7.4-fpm.dock/listen = 9000/" etc/php/7.4/fpm/pool.d/www.conf
 sed -i 's|listen = /run/php/php7.4-fpm.sock|listen = 9000|' /etc/php/7.4/fpm/pool.d/www.conf
 
 cd /var/www/html
