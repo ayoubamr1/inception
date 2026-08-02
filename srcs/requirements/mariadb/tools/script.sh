@@ -26,7 +26,7 @@
 
 #!/bin/bash
 
-cp ./50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
+cp ./conf/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
 
 # if [ ! -d "/var/lib/mysql/$DB_NAME" ]; then
 
