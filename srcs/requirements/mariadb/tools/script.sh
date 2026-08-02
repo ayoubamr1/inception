@@ -1,5 +1,5 @@
 
-cp ./conf/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
+#cp ./conf/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
 
 
     service mariadb start
