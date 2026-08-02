@@ -1,20 +1,18 @@
+#!/bin/sh
 
-#cp ./conf/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
+service mariadb start
 
+echo "Initializing database..."
+mariadb -e "CREATE DATABASE IF NOT EXISTS \`$DB_NAME\`;"
 
-    service mariadb start
+mariadb -e "CREATE USER IF NOT EXISTS \`$USR_NAME\`@'%' IDENTIFIED BY '$USR_PASS';"
 
-    echo "Initializing database..."
-    mariadb -e "CREATE DATABASE IF NOT EXISTS \`$DB_NAME\`;"
+mariadb -e "GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO \`$USR_NAME\`@'%';"
 
-    mariadb -e "CREATE USER IF NOT EXISTS \`$USR_NAME\`@'%' IDENTIFIED BY '$USR_PASS';"
-
-    mariadb -e "GRANT ALL PRIVILEGES ON \`$DB_NAME\`.* TO \`$USR_NAME\`@'%';"
-
-    mariadb -e "FLUSH PRIVILEGES;"
+mariadb -e "FLUSH PRIVILEGES;"
      
-    mariadb -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '$ROOT_PASS';"
+mariadb -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '$ROOT_PASS';"
 
-    mysqladmin -u root -p$ROOT_PASS shutdown
+mysqladmin -u root -p$ROOT_PASS shutdown
 
 exec mysqld_safe --user=mysql
