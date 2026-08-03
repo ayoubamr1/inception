@@ -407,17 +407,3 @@ This project demonstrates practical experience with:
 * Docker Documentation
 * Docker Compose Documentation
 * Docker deep dive
-
-
-
-
-http request
-the role of the shim and contained
-metadata
-from : base image is user mode or kernel mode.
-intermediate container.
-cache.
-deference betweem cmd and entrypoint.
-types of docker volumes
-copy on write in layer.
-type of docker volume.

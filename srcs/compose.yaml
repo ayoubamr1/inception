@@ -6,8 +6,6 @@ services:
     image: wordpress
     env_file:
       - .env
-    ports:
-      - "9000:9000"
     depends_on:
       - mariadb
     volumes:
@@ -38,8 +36,6 @@ services:
     image: mariadb
     env_file:
       - .env
-    ports:
-      - "3306:3306"
     volumes:
       - mariadb:/var/lib/mysql
     networks:
