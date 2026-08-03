@@ -42,6 +42,10 @@ wp user create $WP_USER $WP_EMAIL \
                --allow-root
 fi
 mkdir -p /run/php
+
+chown -R www-data:www-data /var/www/html
+chmod 775 /var/www/html
+
 echo "staring wordprss..."
 exec /usr/sbin/php-fpm8.2 -F
 
