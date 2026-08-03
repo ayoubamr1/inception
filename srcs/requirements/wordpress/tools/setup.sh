@@ -1,7 +1,7 @@
 #!/bin/sh
 
 mkdir -p /var/www/html
-sed -i 's|listen = /run/php/php7.4-fpm.sock|listen = 9000|' /etc/php/7.4/fpm/pool.d/www.conf
+sed -i 's|listen = /run/php/php8.2-fpm.sock|listen = 9000|' /etc/php/8.2/fpm/pool.d/www.conf
 
 cd /var/www/html
 
@@ -43,5 +43,5 @@ wp user create $WP_USER $WP_EMAIL \
 fi
 mkdir -p /run/php
 echo "staring wordprss..."
-exec /usr/sbin/php-fpm7.4 -F
+exec /usr/sbin/php-fpm8.2 -F
 
