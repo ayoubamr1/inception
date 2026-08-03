@@ -1,6 +1,6 @@
 # Inception
 
-This project has been created as part of the **42 School Inception** by ayameur
+*This project has been created as part of the **42 School Inception** by ayameur*
 
 ## Overview
 
